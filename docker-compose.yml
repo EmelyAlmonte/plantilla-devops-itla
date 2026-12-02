@@ -1,0 +1,50 @@
+# Aplicación + stack de monitoreo (todo gratuito y local).
+#   docker compose up -d --build
+#   App: http://localhost:3000 | Prometheus: http://localhost:9090 | Grafana: http://localhost:3001 (admin/admin)
+services:
+  app:
+    build: .
+    # Para usar la imagen publicada por el pipeline en lugar de construirla:
+    #   image: ghcr.io/TU_USUARIO/TU_REPO:latest
+    ports: ["3000:3000"]
+    environment:
+      ENABLE_DEBUG: "true"        # activa /debug/error para probar alertas (NO usar en producción)
+    volumes: ["app-data:/app/data"]
+    labels:
+      logging: alloy              # Alloy solo recolecta logs de contenedores con esta etiqueta
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on: [app]
+
+  loki:
+    image: grafana/loki:3.3.2
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes: ["./monitoring/loki.yml:/etc/loki/loki.yml:ro"]
+
+  alloy:
+    image: grafana/alloy:v1.5.1
+    command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./monitoring/alloy.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports: ["3001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/tareas.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus, loki]
+
+volumes:
+  app-data:

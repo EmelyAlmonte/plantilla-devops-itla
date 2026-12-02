@@ -1,0 +1,25 @@
+# Alertas simples. Se ven en http://localhost:9090/alerts y en el dashboard de Grafana.
+groups:
+  - name: tareas
+    rules:
+      - alert: AppCaida
+        expr: up{job="tareas"} == 0
+        for: 30s
+        labels: { severidad: critica }
+        annotations:
+          resumen: "La aplicación no responde a Prometheus"
+          accion: "Revisar `docker compose ps` y `docker compose logs app` (ver manual de operaciones)."
+
+      - alert: ErroresDelServidor
+        expr: increase(app_errores_5xx_total[5m]) > 0
+        labels: { severidad: alta }
+        annotations:
+          resumen: "Se registraron errores 5xx en los últimos 5 minutos"
+          accion: "Buscar en Grafana (Explore → Loki) {servicio=\"app\"} | json | nivel=\"error\"."
+
+      - alert: LatenciaAlta
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 2m
+        labels: { severidad: media }
+        annotations:
+          resumen: "El percentil 95 de latencia supera 500 ms"

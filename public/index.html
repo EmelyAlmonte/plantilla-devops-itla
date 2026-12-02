@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tareas DevOps — ITLA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Lista de tareas</h1>
+    <p id="aviso" class="aviso">Versión estática (GitHub Pages): no hay API conectada. Ejecuta <code>docker compose up</code> para usar la aplicación completa.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <form id="formulario">
+      <input id="titulo" placeholder="Nueva tarea" maxlength="120" required aria-label="Título de la tarea">
+      <button type="submit">Agregar</button>
+    </form>
+    <ul id="lista"></ul>
+    <p id="resumen" class="resumen"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
