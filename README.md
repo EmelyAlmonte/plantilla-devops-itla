@@ -80,3 +80,5 @@ docs/           INSTALACION.md, PIPELINE.md, OPERACIONES.md, PRESENTACION.md
 - [Documentación del pipeline](docs/PIPELINE.md)
 - [Manual de operaciones](docs/OPERACIONES.md)
 - [Guion de presentación, lecciones aprendidas y desafíos](docs/PRESENTACION.md)
+
+Flujo de trabajo: todo cambio entra a main mediante Pull Request con las comprobaciones en verde.
