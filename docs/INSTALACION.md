@@ -62,7 +62,7 @@ Usar la imagen publicada: en `docker-compose.yml`, reemplaza `build: .` por `ima
 ## 4. Flujo de trabajo recomendado para el grupo
 
 1. Cada integrante trabaja en una rama (`git switch -c feature/nombre`).
-2. Abre un Pull Request hacia `main`: el pipeline corre y bloquea el merge si falla (activar en **Settings → Branches → Branch protection**, exigir los checks *calidad*, *pruebas* e *imagen*).
+2. Abre un Pull Request hacia `main`: el pipeline corre y bloquea el merge si falla (activar en **Settings → Branches → Branch protection**, exigir los checks *Análisis estático y seguridad*, *Pruebas (Node 22)* y *Pruebas (Node 24)*).
 3. Tras el merge a `main` se publican la imagen y la página automáticamente.
 
 ## Problemas frecuentes
