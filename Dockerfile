@@ -1,11 +1,11 @@
 # ---------- Etapa 1: dependencias de producción ----------
-FROM node:22-slim AS deps
+FROM node:25-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 # ---------- Etapa 2: imagen final, ligera y sin privilegios ----------
-FROM node:22-slim
+FROM node:25-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 DB_PATH=/app/data/tareas.db
 COPY --from=deps /app/node_modules ./node_modules
